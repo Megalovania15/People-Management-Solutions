@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef2240c16d47d95418b4455c8a62277d, type: 3}
+  m_Name: DayEnd
+  m_EditorClassIdentifier: 
+  emailBody: "Greetings Candidate\r\n\r\nWell done on successfully completing a day.
+    Please take 8 seconds to enjoy this momentous occasion. Be sure to carry your
+    diligence through to tomorrow.\r\n\r\nRegards\r\nManagement\r"
