@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 
@@ -15,13 +13,9 @@ public class Quota : MonoBehaviour
     public int folderQuota { get; set; }
     public int currentCompleteFolders { get; private set; }
 
-    private Timer timer;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        timer = FindFirstObjectByType<Timer>();
-
         UpdateQuota();
     }
 
@@ -48,7 +42,7 @@ public class Quota : MonoBehaviour
 
     void UpdateQuotaText()
     {
-        quotaText.text = currentCompleteFolders.ToString() + " / " + folderQuota.ToString() + " Folders";
+        quotaText.text = $"{currentCompleteFolders}/{folderQuota} Folders";
     }
 
     public void UpdateQuota()

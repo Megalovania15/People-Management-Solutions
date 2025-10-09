@@ -53,16 +53,19 @@ public class EmailSystem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!emailScreen.activeSelf)
+        /*if (!emailScreen.activeSelf)
         {
             Time.timeScale = 1;
-        }
+        }*/
     }
 
     public void SubtractFromCounter()
     {
-        EmailCounter--;
-        UpdateCounterText();
+        if (EmailCounter > 0)
+        {
+            EmailCounter--;
+            UpdateCounterText();
+        }
     }
 
     public GameObject CreateNewEmail(GameObject emailType)

@@ -8,6 +8,7 @@ public class Timer : MonoBehaviour
     public TMP_Text timeField;
 
     public GameObject dayEndDialogue;
+    public GameObject terminationScreen;
 
     public static DateTime currentDayAndTime;
     private DateTime endDayAndTime;
@@ -17,18 +18,16 @@ public class Timer : MonoBehaviour
 
     private int hour = 9;
 
-    private Quota quota;
-    private EmailSystem emailSystem;
     private Progression progression;
     private DocumentSpawner docSpawner;
+    private EndState endState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        quota = FindFirstObjectByType<Quota>();
-        emailSystem = FindFirstObjectByType<EmailSystem>();
         progression = FindFirstObjectByType<Progression>();
         docSpawner = FindFirstObjectByType<DocumentSpawner>();
+        endState = FindFirstObjectByType<EndState>();
 
         dayEndDialogue.SetActive(false);
 
@@ -43,7 +42,7 @@ public class Timer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!EndDayElapsed())
+        if (!endState.IsEndOfDay())
         {
             currentDayAndTime = currentDayAndTime.AddMinutes(Time.deltaTime);
             timeField.text = currentDayAndTime.ToString("HH:mm");
@@ -66,6 +65,7 @@ public class Timer : MonoBehaviour
         //Todo: trigger some progression logic here or when clicking the next day.
     }*/
 
+    //separate some of this logic out, also need to rework some of it
     public void NextDay()
     {
         Time.timeScale = 1;

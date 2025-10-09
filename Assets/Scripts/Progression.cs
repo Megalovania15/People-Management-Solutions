@@ -76,7 +76,7 @@ public class Progression : MonoBehaviour
 
     void EnableFolders(GameObject[] folderArray)
     {
-        foreach (var folder in folderArray)
+        foreach (GameObject folder in folderArray)
         {
             folder.SetActive(true);
             folder.GetComponent<Folder>().folderProgressObject.SetActive(true);
@@ -85,7 +85,7 @@ public class Progression : MonoBehaviour
 
     void DisableFolders(GameObject[] folderArray)
     {
-        foreach (var folder in folderArray)
+        foreach (GameObject folder in folderArray)
         {
             folder.SetActive(false);
         }

@@ -57,7 +57,7 @@ public class FolderRules : MonoBehaviour
     void UpdateQuotaData()
     {
         folder.UpdateFileCount();
-        folder.CheckFolderCompletion();
+        folder.IsFolderComplete();
     }
 
     void OnTriggerEnter2D(Collider2D other)

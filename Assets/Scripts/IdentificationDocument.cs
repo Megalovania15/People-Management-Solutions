@@ -18,8 +18,8 @@ public class IdentificationDocument : MonoBehaviour, IDocument
     public DateTime DateOfBirth { get; set; }
     public DateTime ExpiryDate { get; set; }
 
-
     private TMP_Text documentName;
+    private DocumentUISpawner docUISpawner;
 
     Dictionary<string, int> fieldOrderDict = new Dictionary<string, int>();
 
@@ -43,14 +43,21 @@ public class IdentificationDocument : MonoBehaviour, IDocument
         documentFields.AddRange(Enumerable.Repeat<TMP_Text>(null, fields.Length));
     }
 
+    void Awake()
+    {
+        docUISpawner = GetComponent<DocumentUISpawner>();
+    }
+
     void Start()
     {
+        //openDocument = docUISpawner.CreateNewDocUI();
         openDocument = GameObject.Find("Canvas").transform.Find("Document").gameObject;
         openDocument.SetActive(true);
         documentName = GetComponentInChildren<TMP_Text>();
 
         documentName.text = "ID_" + Name;
 
+        //var textFields = docUISpawner.FindFields(openDocument.transform);
         var textFields = GameObject.FindGameObjectsWithTag("IDTextField");
 
         foreach (var field in textFields)
@@ -58,6 +65,7 @@ public class IdentificationDocument : MonoBehaviour, IDocument
             var index = fieldOrderDict[field.transform.parent.name];
 
             documentFields[index] = field.GetComponent<TMP_Text>();
+            print(field.name);
         }
         openDocument.SetActive(false);
     }

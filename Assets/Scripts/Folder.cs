@@ -14,10 +14,6 @@ public class Folder : MonoBehaviour
     public GameObject warning2Prefab;
     public GameObject folderErrorTermination;
 
-    [field:SerializeField]
-    public static int DayErrorCount { get; set; }
-    public static int OverallErrorCount { get; set; }
-
     private int currentNoDocuments = 0;
     [SerializeField]
     private int documentRequirement = 3;
@@ -30,6 +26,7 @@ public class Folder : MonoBehaviour
     private Quota quotaTracker;
     private EmailSystem emailSystem;
     private EndState endState;
+    private ErrorTracker errorTracker;
 
     private List<IRule> rules = new ();
 
@@ -58,6 +55,7 @@ public class Folder : MonoBehaviour
     void Start()
     {
         quotaTracker = FindFirstObjectByType<Quota>();
+        errorTracker = FindFirstObjectByType<ErrorTracker>();
         folderCompletion = (float)currentNoDocuments / documentRequirement;
         folderCompletionBar.value = folderCompletion;
         folderCompletionText.text = Mathf.RoundToInt(folderCompletion * 100).ToString() + "%";
@@ -81,10 +79,9 @@ public class Folder : MonoBehaviour
         }
     }
 
-    public bool CheckFolderCompletion()
+    public bool IsFolderComplete()
     {
         int roundedFolderCompletion = Mathf.RoundToInt(folderCompletion * 100);
-        print(roundedFolderCompletion);
 
         if (roundedFolderCompletion < 100)
         {
@@ -93,10 +90,6 @@ public class Folder : MonoBehaviour
         else
         {
             quotaTracker.IncreaseFolderCount();
-            if (quotaTracker.QuotaReached())
-            {
-                DayErrorCount = 0;
-            }
             return true;
         }
     }
@@ -107,10 +100,8 @@ public class Folder : MonoBehaviour
         {
             if (!rule.Matches(document))
             {
-                DayErrorCount++;
-                OverallErrorCount++;
+                errorTracker.IncreaseErrorCount();
                 ReceiveWarning(rule);
-                print($"Number of errors: {DayErrorCount}");
                 return false;
             }
         }
@@ -119,20 +110,20 @@ public class Folder : MonoBehaviour
 
     void ReceiveWarning(IRule brokenRule)
     {
-        if (DayErrorCount == 1)
+        if (errorTracker.CurrentDayErrorCount == 1)
         {
             var newEmail = emailSystem.CreateNewEmail(warning1Prefab);
             AddWarningToEmail(brokenRule, newEmail);
 
         }
-        else if (DayErrorCount == 2)
+        else if (errorTracker.CurrentDayErrorCount == 2)
         {
             var newEmail = emailSystem.CreateNewEmail(warning2Prefab);
             AddWarningToEmail(brokenRule, newEmail);
         }
         else 
         {
-            endState.DocumentErrorTermination();
+            endState.ActivateErrorTermination();
         }
     }
 
@@ -150,9 +141,9 @@ public class Folder : MonoBehaviour
             string ruleDescriptions = "Please find the rules for the folder below. " +
                 "Each document must meet the rule requirements of this folder.\n";
 
-            for (int i = 0; i < rules.Count; i++)
+            foreach(var rule in rules)
             {
-                ruleDescriptions += $"\n{rules[i].GetDescription()}\n";
+                ruleDescriptions += $"\n{rule.GetDescription()}\n";
             }
 
             folderRuleDescriptions.text = ruleDescriptions;
@@ -168,7 +159,7 @@ public class Folder : MonoBehaviour
             if (AllRulesMatch(document))
             {
                 UpdateFileCount();
-                CheckFolderCompletion();
+                IsFolderComplete();
             }
             other.gameObject.SetActive(false);
 

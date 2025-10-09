@@ -182,7 +182,7 @@ public class RandomiseID : MonoBehaviour
                 break;
             }
             //else, divide the number by 10 and try again
-            numberToCheck = numberToCheck / 10;
+            numberToCheck /= 10;
         }
         return (numberToCheck > 0);
     }

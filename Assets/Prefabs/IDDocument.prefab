@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 238657166716645537}
   - component: {fileID: 361383019223192002}
   - component: {fileID: -5852409067333818260}
+  - component: {fileID: -6544777205187785251}
   m_Layer: 0
   m_Name: IDDocument
   m_TagString: File
@@ -379,9 +380,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bbdd15b9ae98c642a780f8480301a73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  openDocument: {fileID: 0}
   <Name>k__BackingField: 
   <Nationality>k__BackingField: 
-  <DateOfBirth>k__BackingField: 
-  <ExpiryDate>k__BackingField: 
   <IDNumber>k__BackingField: 0
-  documentFields: []
+--- !u!114 &-6544777205187785251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7912218176179037601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3909c49cadcf4a845b4cd5507aa56172, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  documentUIPrefab: {fileID: 4098913133479024351, guid: 8b5722f8689664947a513fec0ca75d57, type: 3}
+  canvas: {fileID: 0}

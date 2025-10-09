@@ -23,7 +23,9 @@ public class DocumentSpawner : MonoBehaviour
     private float minX, maxX;
     private float minY, maxY;
 
+    //this is a list of documents that have been spawned and are in the doc pool
     private List<GameObject> documents = new();
+    //this is a list of active documents
     private List<GameObject> activeDocuments = new();
 
     private RandomiseID randomiseID;
@@ -73,6 +75,7 @@ public class DocumentSpawner : MonoBehaviour
         }
     }
 
+    //creates all the documents for the current day and adds them to a list/pool
     public void CreateNewDocs()
     {
         for (int i = 0; i < numberOfDocsToSpawn; i++)
@@ -85,9 +88,7 @@ public class DocumentSpawner : MonoBehaviour
 
         for (int i = 0; i <= startingDocs; i++)
         {
-            var lastItem = documents[documents.Count - 1];
-            lastItem.gameObject.SetActive(true);
-            documents.Remove(lastItem);
+            RemoveLastDocFromList();
         }
     }
 
@@ -95,11 +96,18 @@ public class DocumentSpawner : MonoBehaviour
     {
         while (documents.Count > 0)
         {
-            var lastItem = documents[documents.Count - 1];
-            lastItem.gameObject.SetActive(true);
-            documents.Remove(lastItem);
-            activeDocuments.Add(lastItem);
+            RemoveLastDocFromList();
             yield return new WaitForSeconds(timeToSpawnNewDoc);
         }
+    }
+
+    //removes the last document from the document pool, and adds it to the
+    //active documents list.
+    void RemoveLastDocFromList()
+    {
+        var lastItem = documents[documents.Count - 1];
+        lastItem.gameObject.SetActive(true);
+        documents.Remove(lastItem);
+        activeDocuments.Add(lastItem);
     }
 }

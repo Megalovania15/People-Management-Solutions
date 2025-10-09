@@ -6,6 +6,11 @@ public class UIManager : MonoBehaviour
     public void CloseApplication(GameObject applicationToClose)
     { 
         applicationToClose.SetActive(false);
+
+        if (Time.timeScale == 0)
+        { 
+            Time.timeScale = 1;
+        }
     }
 
     public void OpenApplication(GameObject applicationToOpen)
